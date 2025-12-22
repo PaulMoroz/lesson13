@@ -68,9 +68,15 @@ def get_pipeline(pipeline_name="iris-pipeline"):
     # ======================
     # STEP 2 — TRAIN
     # ======================
-    train_step = ProcessingStep(
+    train_step = TrainingStep(
         name="Train",
-        processor=processor,
+        processor=sklearn.estimator.Estimator(
+            image_uri=image_uri,
+            role=ROLE_ARN,
+            instance_type="ml.t3.medium",
+            instance_count=1,
+            sagemaker_session=session,
+        ),
         code="train.py",
         inputs=[
             ProcessingInput(
